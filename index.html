@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Vocabulary Game</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: #eef2f3;
+}
+.container {
+  background: white;
+  padding: 20px;
+  margin: 20px;
+  border-radius: 10px;
+}
+button {
+  display: block;
+  margin: 10px auto;
+  padding: 15px;
+  width: 90%;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+}
+.correct { background-color: #4CAF50; color: white; }
+.wrong { background-color: #f44336; color: white; }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <h2>🎮 Vocabulary Game</h2>
+  <p id="question"></p>
+  <div id="answers"></div>
+  <h3>Score: <span id="score">0</span></h3>
+</div>
+
+<script>
+
+let score = 0;
+let current = 0;
+
+const questions = [
+
+{q:"You take care of your health and relax",a:["self-care","junk food","algorithm"],correct:"self-care"},
+{q:"You stop working and rest",a:["take a break","debugging","ceremony"],correct:"take a break"},
+{q:"You reward yourself after success",a:["reward yourself","memory loss","firewall"],correct:"reward yourself"},
+{q:"You reduce stress",a:["stress relief","startup","function"],correct:"stress relief"},
+{q:"You spend time alone",a:["personal time","wedding","script"],correct:"personal time"},
+
+{q:"You eat healthy food",a:["balanced diet","junk food","pressure"],correct:"balanced diet"},
+{q:"You go to gym",a:["workout","ceremony","landmark"],correct:"workout"},
+{q:"Unhealthy fast food",a:["junk food","healthy lifestyle","AI"],correct:"junk food"},
+{q:"Drink enough water",a:["stay hydrated","debugging","traditions"],correct:"stay hydrated"},
+{q:"Healthy way of living",a:["healthy lifestyle","memory loss","cyber attack"],correct:"healthy lifestyle"},
+
+{q:"Focus without distraction",a:["concentration","startup","ceremony"],correct:"concentration"},
+{q:"Repeat again",a:["repetition","firewall","algorithm"],correct:"repetition"},
+{q:"Remember long time",a:["long-term memory","junk food","wedding"],correct:"long-term memory"},
+{q:"Study before exam",a:["preparation","celebration","customs"],correct:"preparation"},
+{q:"Nervous before exam",a:["exam stress","balanced diet","function"],correct:"exam stress"}
+
+];
+
+// 🔀 shuffle
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+function loadQuestion() {
+  let q = questions[current];
+  document.getElementById("question").innerText = q.q;
+
+  let answers = [...q.a];
+  shuffle(answers);
+
+  let answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+
+  answers.forEach(answer => {
+    let btn = document.createElement("button");
+    btn.innerText = answer;
+
+    btn.onclick = function() {
+
+      if(answer === q.correct){
+        btn.classList.add("correct");
+        score++;
+      } else {
+        btn.classList.add("wrong");
+      }
+
+      document.getElementById("score").innerText = score;
+
+      setTimeout(() => {
+        current++;
+
+        if(current < questions.length){
+          loadQuestion();
+        } else {
+          endGame();
+        }
+
+      }, 800);
+    };
+
+    answersDiv.appendChild(btn);
+  });
+}
+
+function endGame() {
+  let result = "";
+
+  if(score >= 13) result = "🔥 Excellent!";
+  else if(score >= 8) result = "👍 Good!";
+  else result = "📚 Try again!";
+
+  document.getElementById("question").innerText =
+    "🎉 Game Over! Your score: " + score + "/15\n" + result;
+
+  document.getElementById("answers").innerHTML = "";
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
